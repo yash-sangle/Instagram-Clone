@@ -1,9 +1,12 @@
 import {configureStore} from '@reduxjs/toolkit'
 import authReducer from "./features/auth/authSlice"
 import mainReducer from "./features/main/mainSlice"
-    export default configureStore({
+import postsReducer from "./features/posts/postsSlice"
+
+export default configureStore({
     reducer: {
-        main:mainReducer,
-        auth:authReducer,
+        main: mainReducer,
+        auth: authReducer,
+        posts: postsReducer,
     },
 })

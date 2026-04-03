@@ -1,108 +1,72 @@
 import React, {useState} from 'react';
 import instagram_logo from "./photos/Instagram_logo.svg.png"
-import {loginUser,getLoginStatus} from "./services/authService";
-import {useDispatch, useSelector} from "react-redux";
-import {SET_LOGIN} from "./redux/features/auth/authSlice";
+import {loginUser, getLoginStatus} from "./services/authService";
+import {useDispatch} from "react-redux";
+import {SET_LOGIN, SET_USER} from "./redux/features/auth/authSlice";
+import {getUserProfile} from "./services/authService";
 
 function LoginPage() {
     const dispatch = useDispatch();
-    const [announcement, setAnnouncement] = useState(true);
     const [userName, setUserName] = useState("");
-    const [password, setPassword] = useState(false);
+    const [password, setPassword] = useState("");
     const [err, setErr] = useState("");
-    const checkUser = useSelector((state) => state.auth.user)
 
-    const login = async (e)=>{
+    const login = async (e) => {
         e.preventDefault();
         if (!userName || !password) {
-
+            setErr("Please enter username and password.");
+            return;
         }
-
-        const input = {
-            userName,
-            password
+        const data = await loginUser({ userName, password });
+        if (!data.response) {
+            const user = await getUserProfile();
+            dispatch(SET_USER(user));
+            dispatch(SET_LOGIN(true));
+        } else {
+            setErr(data.response.data.message);
         }
-        try {
-            const data = await loginUser(input);
-            if (!data.response){
-               const status = await getLoginStatus();
-                if (status===true){
-                   dispatch(SET_LOGIN(true))
-                    console.log(data)
-                }
-            }else{
-                setErr(data.response.data.message)
-            }
-
-
-
-        } catch (error) {
-            console.log("Failed to establish an efficient connection to the server!")
-        }
-    }
-
+    };
 
     return (
         <div>
-            {!announcement ?
-                <div className="background-filter">
-                    <div className="info-box">This copy is a copy of Instagram prepared by me and very open to
-                        criticism, which I bravely started before I had even completed two weeks of web programming, and
-                        therefore I was aware that I might have shortcomings. (I only had a few months of C++
-                        experience)
-                        As I am extremely deficient in every subject and therefore need to improve a lot in every area;
-                        Tailwindcss, Bootstrap etc. I tried not to use any of the methods that would make my job easier
-                        and everything ready (all css, html, js. belong to me).
-                        I need your help more than enough;
-                        What I need most right now are comments from experienced people.
-                        The features you want me to add to the project, the areas you think I am missing and advice etc.
-                        I would be very happy if you write to the email address I have added below :)<br/>
-                        Thanks in advance, I will continue to work hard to improve as much as possible ...
-                        <h1>"yavuzyigitmuhammetali@gmail.com"</h1>
-                        <div style={{color:"red",fontWeight:"bold",border:"1px solid red",margin:"auto"}} onClick={() => setAnnouncement(false)}>CLOSE!</div>
-                    </div>
-                </div>
-                :
-                null
-            }
-
             <div className="login-page-main-area-container">
                 <div>
                     <div><img className="login-page-instagram-logo" src={instagram_logo} alt="instagramLogo"/></div>
                     <form onSubmit={login}>
                         <div className="login-page-login-area">
-                            <input onChange={event => setUserName(event.target.value)} type="text" id="username"
+                            <input onChange={e => setUserName(e.target.value)} type="text" id="username"
                                    style={{height: "36px", width: "268px", margin: "auto"}}
                                    placeholder="Username"/>
-                            <input onChange={event => setPassword(event.target.value)} type="password" id="password"  height="38px"
+                            <input onChange={e => setPassword(e.target.value)} type="password" id="password"
                                    style={{height: "36px", width: "268px", margin: "auto", marginTop: "10px"}}
                                    placeholder="Password"/>
-                            <div style={{marginRight: "45%", marginTop: "20px"}}><input type="checkbox" id="remember-me"
-                                                                                        name="remember-me"/> <label
-                                htmlFor="remember-me">Save login info</label></div>
+                            <div style={{marginRight: "45%", marginTop: "20px"}}>
+                                <input type="checkbox" id="remember-me" name="remember-me"/>
+                                <label htmlFor="remember-me"> Save login info</label>
+                            </div>
                             <button type="submit" style={{
-                                width: "268px",
-                                height: "32px",
-                                backgroundColor: "#4CB4F8",
-                                color: "white",
-                                borderRadius: "10px",
-                                border: "none",
-                                margin: "auto",
-                                marginTop: "-10px"
+                                width: "268px", height: "32px", backgroundColor: "#4CB4F8",
+                                color: "white", borderRadius: "10px", border: "none",
+                                margin: "auto", marginTop: "-10px"
                             }}>
                                 Login
                             </button>
-                            <div style={{color: "red"}}>Forgot your password?</div>
-                            <div>You're screwed because this feature is not yet active :)</div>
-                            <div style={{color:"red"}}>{err}</div>
+                            <div style={{color: "red", marginTop: "8px"}}>{err}</div>
+                            <div style={{
+                                marginTop: "14px", padding: "8px 12px",
+                                backgroundColor: "#f0f0f0", borderRadius: "8px",
+                                fontSize: "13px", color: "#555", textAlign: "left"
+                            }}>
+                                <strong>Demo credentials:</strong><br/>
+                                Username: <code>demo</code><br/>
+                                Password: <code>demo123</code>
+                            </div>
                         </div>
                     </form>
-
                 </div>
                 <div style={{display: "flex", flexDirection: "row", margin: "auto"}}>
                     <div>Don't have an account?</div>
-                    <a href="/register" style={{color: "#4CB4F8", marginLeft: "5px", textDecoration: "none"}}>Sign
-                        up</a>
+                    <a href="/register" style={{color: "#4CB4F8", marginLeft: "5px", textDecoration: "none"}}>Sign up</a>
                 </div>
             </div>
             <div className="login-page-bottom-area all-gray">

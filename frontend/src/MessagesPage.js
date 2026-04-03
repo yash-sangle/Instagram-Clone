@@ -7,9 +7,11 @@ import {SET_LOADING} from "./redux/features/main/mainSlice";
 import {getBasicInfo, getMessages, linkedUsers, sendMessage} from "./services/messageService";
 import MessageElement from "./MessageElement";
 
-import io from "socket.io-client";
+import io from "socket.io-client"; // eslint-disable-line no-unused-vars
 import SendMessageBox from "./SendMessageBox";
-const socket = io("http://localhost:4000/");
+// Socket disabled — no backend running
+// const socket = io("http://localhost:4000/");
+const socket = { connected: false, on: () => {}, off: () => {}, emit: () => {} };
 
 function MessagesPage() {
     const [isConnected, setIsConnected] = useState(socket.connected);

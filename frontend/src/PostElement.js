@@ -4,7 +4,25 @@ import comment_icon from "./photos/bubble-chat.png"
 import send_icon from "./photos/send.png"
 import save_icon from "./photos/flag.png"
 
-function PostElement({mediaType='photo',media,profilePicture,username,time,likeCount=0,explanation=""}) {
+function DeepfakeBadge() {
+    const [hovered, setHovered] = useState(false);
+    return (
+        <div
+            className="deepfake-badge-wrap"
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+        >
+            <span className={`deepfake-pill${hovered ? " deepfake-pill--expanded" : ""}`}>
+                <span className="deepfake-exclaim">!</span>
+                {hovered && (
+                    <span className="deepfake-label-text">Deepfake Detected By DeCrypt.AI</span>
+                )}
+            </span>
+        </div>
+    );
+}
+
+function PostElement({mediaType='photo',media,videoMime="",profilePicture,username,time,likeCount=0,explanation="",isDeepfake=false}) {
     const [isLiked, setIsLiked] = useState(false);
 
     return (
@@ -17,11 +35,14 @@ function PostElement({mediaType='photo',media,profilePicture,username,time,likeC
                     <div className="post-element-upper-bar-button"><a className="post-element-upper-bar-button"
                                                                       href="/#">•••</a></div>
                 </div>
-                {mediaType==='video'?
-                    <VideoPlayer video={media}/>
-                    :
-                    <img className="image_viewer" src={media} alt="post"/>
-                }
+                <div style={{position:"relative"}}>
+                    {mediaType==='video'?
+                        <VideoPlayer video={media} videoMime={videoMime}/>
+                        :
+                        <img className="image_viewer" src={media} alt="post"/>
+                    }
+                    {isDeepfake && <DeepfakeBadge />}
+                </div>
                 <div className="post-element-bottom-bar">
                     <div onClick={() => {
                         if (isLiked === false) return setIsLiked(true)

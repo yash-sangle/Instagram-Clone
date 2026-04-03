@@ -810,3 +810,69 @@ body {
 }
 
 
+
+/* Upload modal spinner */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Gradient loading bar animation */
+@keyframes gradientSlide {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* Deepfake badge — top of media */
+.deepfake-badge-wrap {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+}
+
+.deepfake-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(28, 28, 28, 0.70);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    border-radius: 20px;
+    padding: 4px 8px;
+    cursor: default;
+    transition: padding 0.2s ease, background 0.2s ease;
+    white-space: nowrap;
+    max-width: 220px;
+    overflow: hidden;
+}
+
+.deepfake-pill--expanded {
+    background: rgba(28, 28, 28, 0.85);
+    padding: 4px 12px;
+}
+
+.deepfake-exclaim {
+    font-size: 12px;
+    font-weight: 700;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e74c3c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.deepfake-label-text {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-4px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
